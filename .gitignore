@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.mongo/
+dist/
+.DS_Store
+.vercel/
+*.log
+cozmeet-source.zip
+*.pem
+*.key
+*.zip
+coverage/
