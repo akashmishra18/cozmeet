@@ -17,7 +17,7 @@ export default function Header({ tabs }) {
     <header className={"masthead" + (tabs ? "" : " skyHeader")}>
       <div className="bar">
         <Link className="word" to={tabs ? "/feed" : "/"}>
-          <img src="/mark.svg" alt="" />
+          <img src="/mark.svg?v=2" alt="" />
           CozMeet
         </Link>
         {!tabs ? (
