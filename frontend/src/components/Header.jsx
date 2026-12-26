@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { LogOut, Search, ArrowUpRight } from "lucide-react";
 import { useAuth } from "../context/Auth";
@@ -20,9 +21,12 @@ export default function Header({ tabs }) {
           CozMeet
         </Link>
         {!tabs ? (
-          <Link className="browse" to="/feed">
-            Browse public posts <ArrowUpRight />
-          </Link>
+          <div className="row headerActions">
+            <ThemeToggle />
+            <Link className="browse" to="/feed">
+              Browse <span>public posts</span> <ArrowUpRight />
+            </Link>
+          </div>
         ) : (
           <>
             <form
@@ -58,28 +62,31 @@ export default function Header({ tabs }) {
                 </Link>
               ))}
             </nav>
-            {user ? (
-              <div className="row account">
-                <Link to="/profile" aria-label={"My profile, " + user.name}>
-                  <Avatar person={user} />
-                  <span>{user.name}</span>
+            <div className="row headerActions">
+              <ThemeToggle />
+              {user ? (
+                <div className="row account">
+                  <Link to="/profile" aria-label={"My profile, " + user.name}>
+                    <Avatar person={user} />
+                    <span>{user.name}</span>
+                  </Link>
+                  <button
+                    title="Sign out"
+                    aria-label="Sign out"
+                    onClick={() => {
+                      logout();
+                      navigate("/login");
+                    }}
+                  >
+                    <LogOut />
+                  </button>
+                </div>
+              ) : (
+                <Link className="primary" to="/login">
+                  Sign in
                 </Link>
-                <button
-                  title="Sign out"
-                  aria-label="Sign out"
-                  onClick={() => {
-                    logout();
-                    navigate("/login");
-                  }}
-                >
-                  <LogOut />
-                </button>
-              </div>
-            ) : (
-              <Link className="primary" to="/login">
-                Sign in
-              </Link>
-            )}
+              )}
+            </div>
           </>
         )}
       </div>

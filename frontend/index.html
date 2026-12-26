@@ -3,10 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/theme.js"></script>
     <title>CozMeet</title>
     <link rel="icon" href="/mark.svg" />
   </head>
   <body style="margin: 0">
+    <!-- Remove the supplied video's flat blue backdrop in the night theme. -->
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <defs>
+        <filter id="night-key" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0
+                                              0 1 0 0 0
+                                              0 0 1 0 0
+                                              4 0 -4 1 0" />
+        </filter>
+      </defs>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
