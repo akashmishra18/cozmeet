@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "./style.css";
 import "./motion.css";
 import "./profile.css";
+import "./surface.css";
 import { Auth, useAuth } from "./context/Auth";
 import Entry, { Lost } from "./pages/Entry";
 import Feed from "./pages/Feed";

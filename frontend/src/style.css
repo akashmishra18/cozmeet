@@ -4,11 +4,11 @@
 :root {
   font-family: "Inter Variable", sans-serif;
   font-size: 14px;
-  color: #161820;
+  color: #15213b;
   background: #f6f7f9;
-  --blue: #1688ec;
-  --muted: #697180;
-  --soft: #f4f5f7;
+  --blue: #1671e1;
+  --muted: #637189;
+  --soft: #f1f5fa;
 }
 a,
 button {
@@ -109,18 +109,6 @@ h3 {
   background:
     linear-gradient(#c0f2f754, #f8fbff70 52%, #fff9),
     url(/sky.png) center/cover;
-}
-.brand {
-  position: absolute;
-  top: 28px;
-  left: 5%;
-  font-size: 20px;
-  font-weight: 750;
-  letter-spacing: -0.8px;
-  z-index: 1;
-}
-.brand img {
-  width: 32px;
 }
 .orbits {
   position: absolute;
@@ -284,57 +272,9 @@ nav,
   align-items: center;
   gap: 12px;
 }
-header {
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  border-bottom: 1px solid #eee;
-}
-.bar,
 .layout {
   width: min(1200px, 94%);
-  margin: auto;
   gap: 24px;
-}
-.bar {
-  height: 72px;
-  justify-content: space-between;
-}
-.word {
-  font-size: 25px;
-  font-weight: 850;
-  letter-spacing: -1.1px;
-}
-.search {
-  background: var(--soft);
-  border-radius: 16px;
-  padding: 0 14px;
-  width: 24%;
-  height: 40px;
-  color: var(--muted);
-}
-nav {
-  gap: clamp(6px, 2vw, 32px);
-  margin-right: auto;
-  color: #747b87;
-}
-nav a {
-  padding: 10px;
-  border-radius: 14px;
-}
-nav .active {
-  background: #eff8ff;
-  color: var(--blue);
-}
-.active svg {
-  fill: #bcdfff;
-}
-.account span:not(.avatar) {
-  max-width: 140px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .account button,
 .more,
@@ -420,7 +360,7 @@ nav .active {
 .item small {
   font-size: 11px;
 }
-.item > svg:last-child {
+.right .item > svg:last-child {
   margin-left: auto;
   color: var(--muted);
   width: 16px;
@@ -434,7 +374,7 @@ nav .active {
   padding: 10px;
   border-radius: 50%;
   background: #edf7ff;
-  color: #1688ec;
+  color: #1671e1;
 }
 .shortcuts .item:last-child svg {
   background: #fff1f4;
@@ -531,7 +471,7 @@ article > a:has(img) {
   padding: 9px 14px;
 }
 .reply button {
-  color: #1688ec;
+  color: #1671e1;
 }
 .comment {
   align-items: flex-start;
@@ -590,12 +530,6 @@ article > a:has(img) {
   .right {
     display: none;
   }
-  .bar {
-    gap: 12px;
-  }
-  .account span:not(.avatar) {
-    display: none;
-  }
 }
 @media (max-width: 780px) {
   .layout {
@@ -609,32 +543,6 @@ article > a:has(img) {
   }
   .left:has(a[href="/feed"].primary) {
     display: block;
-  }
-  .bar {
-    height: 62px;
-    gap: 10px;
-  }
-  .word {
-    font-size: 21px;
-  }
-  .search {
-    flex: 1;
-    min-width: 0;
-    padding: 0 10px;
-    gap: 4px;
-  }
-  nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: white;
-    border-top: 1px solid #eee;
-    justify-content: space-evenly;
-    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-  }
-  nav a {
-    padding: 12px 18px;
   }
   .card {
     padding: 16px;
@@ -659,9 +567,6 @@ article > a:has(img) {
   }
   .entry {
     padding: 28px 22px 22px;
-  }
-  .brand {
-    top: 20px;
   }
 }
 .loader {

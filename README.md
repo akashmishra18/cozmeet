@@ -2,6 +2,16 @@
 
 A mini social post application built with React, Vite, JavaScript, React Router, Axios, CSS, Express and Mongoose. Visitors can read the newest posts first. Registered members can post text, images or video, react, comment, edit their profile and follow people.
 
+## Live deployment
+
+- [Open CozMeet](https://cozmeet.vercel.app) or [browse the public feed](https://cozmeet.vercel.app/feed)
+- [Backend health](https://cozmeet-api.onrender.com/health) and [public posts API](https://cozmeet-api.onrender.com/api/posts)
+- [Public GitHub repository](https://github.com/akashmishra18/cozmeet)
+
+The Vercel production build uses `VITE_API_URL=https://cozmeet-api.onrender.com/api`. The Render service runs the backend from `backend` with `CLIENT_ORIGIN=https://cozmeet.vercel.app npm start`. This startup assignment takes precedence over the initial dashboard placeholder. If changing domains, update the start command or set the dashboard variable and restore the plain `npm start` command. Render provides the database URI and signing key through a private file loaded with `DOTENV_CONFIG_PATH`. The database is hosted on Atlas. No production credentials are included in Git.
+
+The public feed, API health, browser CORS, signed-out profile redirect and signup screen were checked on the live sites. The first request after inactivity may take longer while the free backend wakes up.
+
 ## Run locally
 
 Use Node.js 24.x with npm, MongoDB Community, and three terminals opened at the repository root. Use a dedicated local MongoDB on port 27187. Skip the database startup if it is already running.

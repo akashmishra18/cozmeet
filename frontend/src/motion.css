@@ -92,7 +92,7 @@ article .photo {
   textarea,
   .avatar,
   svg,
-  .brand img {
+  .word img {
     transition:
       color 160ms,
       background-color 180ms,
@@ -111,8 +111,7 @@ article .photo {
     animation: arrive 320ms 250ms var(--settle) backwards;
   }
   .entry,
-  .lost,
-  .brand {
+  .lost {
     animation: arrive 450ms var(--settle);
   }
   .orbits {
@@ -208,7 +207,7 @@ article .photo {
     .account a:hover .avatar {
       transform: scale(1.07);
     }
-    .brand:hover img,
+    .word:hover img,
     .shortcuts a:hover svg {
       transform: rotate(-9deg) scale(1.08);
     }

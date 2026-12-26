@@ -1,3 +1,4 @@
+import Header from "../components/Header";
 import { Link, Navigate } from "react-router-dom";
 import {
   LogIn,
@@ -11,18 +12,10 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../context/Auth";
-export function Brand() {
-  return (
-    <Link className="brand" to="/">
-      <img src="/mark.svg" alt="" />
-      CozMeet
-    </Link>
-  );
-}
 function Sky({ children }) {
   return (
     <main className="sky">
-      <Brand />
+      <Header />
       {children}
     </main>
   );
@@ -129,9 +122,6 @@ export default function Entry({ signup = false }) {
         </div>
         <Link className="secondary" to={signup ? "/login" : "/signup"}>
           {signup ? "Sign in" : "Create account"}
-        </Link>
-        <Link className="browse" to="/feed">
-          Browse public posts
         </Link>
       </form>
     </Sky>

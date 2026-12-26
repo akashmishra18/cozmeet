@@ -1,14 +1,8 @@
+import Header from "../components/Header";
 import { useState, useEffect } from "react";
-import {
-  Link,
-  useParams,
-  useSearchParams,
-  useNavigate,
-} from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   House,
-  Search,
-  LogOut,
   Heart,
   Images,
   UserRound,
@@ -71,8 +65,7 @@ function Sidebar({ info, error }) {
   );
 }
 export default function Feed({ profile = false }) {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [params] = useSearchParams();
   const [info, setInfo] = useState(null),
     [failure, setFailure] = useState(""),
@@ -144,7 +137,12 @@ export default function Feed({ profile = false }) {
     refresh((n) => n + 1);
   }
   const tabs = [
-    ["/feed", "Home", House, !query],
+    [
+      "/feed",
+      "Home",
+      House,
+      !profile && !params.has("liked") && !params.has("media"),
+    ],
     ["/feed?media=1", "Media", Images, params.has("media")],
   ];
   if (user)
@@ -152,18 +150,6 @@ export default function Feed({ profile = false }) {
       ["/feed?liked=" + user._id, "Liked", Heart, params.has("liked")],
       ["/profile", "Profile", UserRound, profile],
     );
-  const links = tabs.map(([url, title, Icon, active]) => (
-    <Link
-      key={title}
-      className={active ? "active" : ""}
-      aria-label={title}
-      title={title}
-      to={url}
-    >
-      <Icon />
-      {title === "Home" && <span>Home</span>}
-    </Link>
-  ));
   const heading = following
     ? "Following"
     : profile
@@ -187,57 +173,7 @@ export default function Feed({ profile = false }) {
                 : "Recent posts";
   return (
     <>
-      <header>
-        <div className="bar">
-          <Link className="word" to="/feed">
-            CozMeet
-          </Link>
-          <form
-            className="row search"
-            key={query}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const q = e.currentTarget.elements.namedItem("q").value.trim();
-              navigate("/feed" + (q ? "?q=" + encodeURIComponent(q) : ""));
-            }}
-          >
-            <button aria-label="Search">
-              <Search />
-            </button>
-            <input
-              type="search"
-              name="q"
-              maxLength={80}
-              aria-label="Search posts"
-              defaultValue={params.get("q") || ""}
-              placeholder="Search"
-            />
-          </form>
-          <nav>{links}</nav>
-          {user ? (
-            <div className="row account">
-              <Link to="/profile">
-                <Avatar person={user} />
-                <span>{user.name}</span>
-              </Link>
-              <button
-                title="Sign out"
-                aria-label="Sign out"
-                onClick={() => {
-                  logout();
-                  navigate("/login");
-                }}
-              >
-                <LogOut />
-              </button>
-            </div>
-          ) : (
-            <Link className="primary" to="/login">
-              Sign in
-            </Link>
-          )}
-        </div>
-      </header>
+      <Header tabs={tabs} />
       <main className={"layout " + (!user ? "guest" : "")}>
         {user && (
           <aside className="left">
